@@ -1,0 +1,274 @@
+{
+  "tables": [
+    {
+      "name": "cities",
+      "columns": [
+        {
+          "name": "city_id",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "city_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "country_code",
+          "type": "CHAR"
+        },
+        {
+          "name": "region_code",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "timezone",
+          "type": "VARCHAR"
+        }
+      ]
+    },
+    {
+      "name": "canonical_dishes",
+      "columns": [
+        {
+          "name": "canonical_dish_id",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "canonical_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "cuisine_type",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "category",
+          "type": "VARCHAR"
+        }
+      ]
+    },
+    {
+      "name": "menu_item_mappings",
+      "columns": [
+        {
+          "name": "menu_item_id",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "restaurant_id",
+          "type": "INT",
+          "key": "fk"
+        },
+        {
+          "name": "city_id",
+          "type": "INT",
+          "key": "fk"
+        },
+        {
+          "name": "raw_item_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "canonical_dish_id",
+          "type": "INT",
+          "key": "fk"
+        },
+        {
+          "name": "mapping_confidence",
+          "type": "FLOAT"
+        },
+        {
+          "name": "mapping_method",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP"
+        }
+      ]
+    },
+    {
+      "name": "orders",
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "BIGINT",
+          "key": "pk"
+        },
+        {
+          "name": "city_id",
+          "type": "INT",
+          "key": "fk"
+        },
+        {
+          "name": "restaurant_id",
+          "type": "INT",
+          "key": "fk"
+        },
+        {
+          "name": "order_timestamp",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR"
+        }
+      ]
+    },
+    {
+      "name": "order_items",
+      "columns": [
+        {
+          "name": "order_item_id",
+          "type": "BIGINT",
+          "key": "pk"
+        },
+        {
+          "name": "order_id",
+          "type": "BIGINT",
+          "key": "fk"
+        },
+        {
+          "name": "menu_item_id",
+          "type": "INT",
+          "key": "fk"
+        },
+        {
+          "name": "canonical_dish_id",
+          "type": "INT",
+          "key": "fk"
+        },
+        {
+          "name": "quantity",
+          "type": "DECIMAL"
+        }
+      ]
+    },
+    {
+      "name": "restaurants",
+      "columns": [
+        {
+          "name": "restaurant_id",
+          "type": "INT",
+          "key": "pk"
+        },
+        {
+          "name": "restaurant_name",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "city_id",
+          "type": "INT",
+          "key": "fk"
+        },
+        {
+          "name": "is_active",
+          "type": "BOOLEAN"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": {
+        "table": "menu_item_mappings",
+        "column": "city_id"
+      },
+      "to": {
+        "table": "cities",
+        "column": "city_id"
+      },
+      "foreign_key": true
+    },
+    {
+      "from": {
+        "table": "menu_item_mappings",
+        "column": "canonical_dish_id"
+      },
+      "to": {
+        "table": "canonical_dishes",
+        "column": "canonical_dish_id"
+      },
+      "foreign_key": true
+    },
+    {
+      "from": {
+        "table": "orders",
+        "column": "city_id"
+      },
+      "to": {
+        "table": "cities",
+        "column": "city_id"
+      },
+      "foreign_key": true
+    },
+    {
+      "from": {
+        "table": "order_items",
+        "column": "menu_item_id"
+      },
+      "to": {
+        "table": "menu_item_mappings",
+        "column": "menu_item_id"
+      },
+      "foreign_key": true
+    },
+    {
+      "from": {
+        "table": "order_items",
+        "column": "order_id"
+      },
+      "to": {
+        "table": "orders",
+        "column": "order_id"
+      },
+      "foreign_key": true
+    },
+    {
+      "from": {
+        "table": "order_items",
+        "column": "canonical_dish_id"
+      },
+      "to": {
+        "table": "canonical_dishes",
+        "column": "canonical_dish_id"
+      },
+      "foreign_key": true
+    },
+    {
+      "from": {
+        "table": "restaurants",
+        "column": "city_id"
+      },
+      "to": {
+        "table": "cities",
+        "column": "city_id"
+      },
+      "foreign_key": true
+    },
+    {
+      "from": {
+        "table": "orders",
+        "column": "restaurant_id"
+      },
+      "to": {
+        "table": "restaurants",
+        "column": "restaurant_id"
+      },
+      "foreign_key": true
+    },
+    {
+      "from": {
+        "table": "menu_item_mappings",
+        "column": "restaurant_id"
+      },
+      "to": {
+        "table": "restaurants",
+        "column": "restaurant_id"
+      },
+      "foreign_key": true
+    }
+  ]
+}
