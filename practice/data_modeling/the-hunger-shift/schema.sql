@@ -66,16 +66,16 @@ ALTER TABLE order_items
     ADD FOREIGN KEY (menu_item_id) REFERENCES menu_item_mappings (menu_item_id);
 
 ALTER TABLE order_items
-    ADD FOREIGN KEY (order_id) REFERENCES orders (order_id);
-
-ALTER TABLE order_items
     ADD FOREIGN KEY (canonical_dish_id) REFERENCES canonical_dishes (canonical_dish_id);
 
 ALTER TABLE restaurants
     ADD FOREIGN KEY (city_id) REFERENCES cities (city_id);
 
+ALTER TABLE menu_item_mappings
+    ADD FOREIGN KEY (restaurant_id) REFERENCES restaurants (restaurant_id);
+
 ALTER TABLE orders
     ADD FOREIGN KEY (restaurant_id) REFERENCES restaurants (restaurant_id);
 
-ALTER TABLE menu_item_mappings
-    ADD FOREIGN KEY (restaurant_id) REFERENCES restaurants (restaurant_id);
+ALTER TABLE order_items
+    ADD FOREIGN KEY (order_id) REFERENCES orders (order_id);

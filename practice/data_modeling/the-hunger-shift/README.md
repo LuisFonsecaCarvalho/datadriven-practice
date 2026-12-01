@@ -64,11 +64,11 @@ erDiagram
     canonical_dishes only one optionally to zero or more menu_item_mappings : "canonical_dish_id"
     cities only one optionally to zero or more orders : "city_id"
     menu_item_mappings only one optionally to zero or more order_items : "menu_item_id"
-    orders only one optionally to zero or more order_items : "order_id"
     canonical_dishes only one optionally to zero or more order_items : "canonical_dish_id"
     cities only one optionally to zero or more restaurants : "city_id"
-    restaurants only one optionally to zero or more orders : "restaurant_id"
     restaurants only one optionally to zero or more menu_item_mappings : "restaurant_id"
+    restaurants only one optionally to zero or more orders : "restaurant_id"
+    orders only one optionally to zero or more order_items : "order_id"
 ```
 
 The accepted design is in [`schema.sql`](./schema.sql) as DDL and in [`schema.json`](./schema.json) as JSON.

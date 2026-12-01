@@ -174,99 +174,117 @@
     {
       "from": {
         "table": "menu_item_mappings",
-        "column": "city_id"
+        "column": "city_id",
+        "cardinality": "many"
       },
       "to": {
         "table": "cities",
-        "column": "city_id"
+        "column": "city_id",
+        "cardinality": "exactlyOne"
       },
       "foreign_key": true
     },
     {
       "from": {
         "table": "menu_item_mappings",
-        "column": "canonical_dish_id"
+        "column": "canonical_dish_id",
+        "cardinality": "many"
       },
       "to": {
         "table": "canonical_dishes",
-        "column": "canonical_dish_id"
+        "column": "canonical_dish_id",
+        "cardinality": "exactlyOne"
       },
       "foreign_key": true
     },
     {
       "from": {
         "table": "orders",
-        "column": "city_id"
+        "column": "city_id",
+        "cardinality": "many"
       },
       "to": {
         "table": "cities",
-        "column": "city_id"
+        "column": "city_id",
+        "cardinality": "exactlyOne"
       },
       "foreign_key": true
     },
     {
       "from": {
         "table": "order_items",
-        "column": "menu_item_id"
+        "column": "menu_item_id",
+        "cardinality": "many"
       },
       "to": {
         "table": "menu_item_mappings",
-        "column": "menu_item_id"
+        "column": "menu_item_id",
+        "cardinality": "exactlyOne"
       },
       "foreign_key": true
     },
     {
       "from": {
         "table": "order_items",
-        "column": "order_id"
-      },
-      "to": {
-        "table": "orders",
-        "column": "order_id"
-      },
-      "foreign_key": true
-    },
-    {
-      "from": {
-        "table": "order_items",
-        "column": "canonical_dish_id"
+        "column": "canonical_dish_id",
+        "cardinality": "many"
       },
       "to": {
         "table": "canonical_dishes",
-        "column": "canonical_dish_id"
+        "column": "canonical_dish_id",
+        "cardinality": "exactlyOne"
       },
       "foreign_key": true
     },
     {
       "from": {
         "table": "restaurants",
-        "column": "city_id"
+        "column": "city_id",
+        "cardinality": "many"
       },
       "to": {
         "table": "cities",
-        "column": "city_id"
-      },
-      "foreign_key": true
-    },
-    {
-      "from": {
-        "table": "orders",
-        "column": "restaurant_id"
-      },
-      "to": {
-        "table": "restaurants",
-        "column": "restaurant_id"
+        "column": "city_id",
+        "cardinality": "exactlyOne"
       },
       "foreign_key": true
     },
     {
       "from": {
         "table": "menu_item_mappings",
-        "column": "restaurant_id"
+        "column": "restaurant_id",
+        "cardinality": "many"
       },
       "to": {
         "table": "restaurants",
-        "column": "restaurant_id"
+        "column": "restaurant_id",
+        "cardinality": "exactlyOne"
+      },
+      "foreign_key": true
+    },
+    {
+      "from": {
+        "table": "orders",
+        "column": "restaurant_id",
+        "cardinality": "many"
+      },
+      "to": {
+        "table": "restaurants",
+        "column": "restaurant_id",
+        "cardinality": "exactlyOne"
+      },
+      "foreign_key": true
+    },
+    {
+      "from": {
+        "table": "order_items",
+        "column": "order_id",
+        "cardinality": "many"
+      },
+      "to": {
+        "table": "orders",
+        "column": "order_id",
+        "cardinality": "exactlyOne"
       },
       "foreign_key": true
     }
