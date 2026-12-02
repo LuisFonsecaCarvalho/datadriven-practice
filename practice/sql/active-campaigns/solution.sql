@@ -1,21 +1,15 @@
-WITH campaign_metric AS (
+with campaign_metric as(
   SELECT
     ad_campaign,
-    COUNT(impression_id) AS impressions,
-    ROUND(SUM(revenue), 2) AS total_revenue,
-    ROUND(
-      SUM(CASE WHEN clicked THEN 1 ELSE 0 END) * 100.0 / COUNT(impression_id), 
-      1
-    ) AS ctr
+    COUNT(impression_id) as impressions,
+    SUM(revenue) as total_revenue,
+    ROUND(SUM(clicked) * 100.0 / COUNT(impression_id), 1) as ctr
   FROM 
     ad_impressions
   GROUP BY ad_campaign
 )
 SELECT 
-  ad_campaign,
-  impressions,
-  total_revenue,
-  ctr
+  * 
 FROM 
   campaign_metric 
 WHERE 
