@@ -2,7 +2,7 @@
 
 *Too big: GC kills you. Too small: broadcast kills you.*
 
-[SQL · Medium · on DataDriven](https://datadriven.io/problems/size_the_executors)
+[SQL · Hard · on DataDriven](https://datadriven.io/problems/size_the_executors)
 
 ## How it went
 
