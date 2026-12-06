@@ -2,7 +2,7 @@
 
 *What's everyone eating? The answer changes hourly.*
 
-[Data Modeling · Medium · on DataDriven](https://datadriven.io/problems/the_hunger_shift)
+[Data Modeling · Easy · on DataDriven](https://datadriven.io/problems/the_hunger_shift)
 
 ## How it went
 
