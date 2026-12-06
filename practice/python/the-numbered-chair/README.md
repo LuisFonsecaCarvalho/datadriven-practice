@@ -2,7 +2,7 @@
 
 *A standing list. Position n holds one entry.*
 
-[Python · Easy · on DataDriven](https://datadriven.io/problems/the_numbered_chair)
+[Python · Medium · on DataDriven](https://datadriven.io/problems/the_numbered_chair)
 
 ## How it went
 
